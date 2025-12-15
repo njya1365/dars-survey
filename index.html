@@ -1,133 +1,104 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>نظرسنجی درس مورد علاقت چیه؟</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظرسنجی دروس</title>
 <style>
-body{
-margin:0;
-font-family:Vazirmatn,sans-serif;
-direction:rtl;
-background:#ffc0da;
+body {
+  font-family: Vazirmatn, sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #ffe6f1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
 }
-.step{display:none;min-height:100vh;align-items:center;justify-content:center;}
-.step.active{display:flex;}
-.card{
-background:#fff;
-padding:20px;
-border-radius:18px;
-width:90%;
-max-width:400px;
-box-shadow:0 10px 25px rgba(0,0,0,.2);
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
 }
-h1{text-align:center;font-size:16px;}
-input, textarea{
-width:100%;
-margin:6px 0;
-padding:8px;
-font-size:14px;
-border-radius:10px;
-border:1px solid #ccc;
+h2 {
+  text-align: center;
+  color: #e91e63;
 }
-button{
-margin-top:10px;
-padding:8px 20px;
-border:none;
-border-radius:100px;
-background:#ff5fa2;
-color:white;
-font-size:14px;
+label {
+  display: block;
+  margin: 8px 0;
+  font-size: 15px;
 }
-.lesson{
-display:block;
-background:#ffe3f1;
-padding:10px;
-border-radius:10px;
-margin:6px 0;
+select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+button {
+  background: #e91e63;
+  color: white;
+  border: none;
+}
+.result {
+  margin-top: 15px;
+  text-align: center;
+  color: green;
+  display: none;
 }
 </style>
 </head>
+
 <body>
+<div class="card">
+  <h2>نظرسنجی دروس</h2>
 
-<!-- مرحله ۱ -->
-<div class="step active" id="step1">
-  <div class="card">
-    <h1>🖊📚 نظرسنجی درس مورد علاقت چیه؟</h1>
-    <input id="name" placeholder="اسم">
-    <input id="family" placeholder="فامیل">
-    <button onclick="goStep2()">ادامه</button>
-  </div>
-</div>
+  <label>نام درس:</label>
+  <select id="lesson">
+    <option value="">انتخاب کنید</option>
+    <option>ریاضی</option>
+    <option>فارسی</option>
+    <option>علوم</option>
+    <option>مطالعات اجتماعی</option>
+    <option>هدیه‌های آسمانی</option>
+    <option>نگارش</option>
+    <option>هنر</option>
+    <option>ورزش</option>
+    <option>تفکر و پژوهش</option>
+    <option>کار و فناوری</option>
+    <option>عربی</option>
+    <option>انگلیسی</option>
+  </select>
 
-<!-- مرحله ۲ -->
-<div class="step" id="step2">
-  <div class="card">
-    <h1>درس مورد علاقه‌ات رو انتخاب کن</h1>
-    <label class="lesson"><input type="radio" name="lesson" value="ریاضی"> ریاضی</label>
-    <label class="lesson"><input type="radio" name="lesson" value="علوم"> علوم</label>
-    <label class="lesson"><input type="radio" name="lesson" value="فارسی"> فارسی</label>
-    <button onclick="goStep3()">ادامه</button>
-  </div>
-</div>
+  <label>نظر شما درباره این درس:</label>
+  <select id="rate">
+    <option value="">انتخاب کنید</option>
+    <option>خیلی دوست دارم</option>
+    <option>دوست دارم</option>
+    <option>معمولی</option>
+    <option>دوست ندارم</option>
+  </select>
 
-<!-- مرحله ۳ -->
-<div class="step" id="step3">
-  <div class="card">
-    <h1>دلیل انتخابت چیه؟</h1>
-    <textarea id="reason"></textarea>
-    <button onclick="showResult()">نمایش نتیجه</button>
-  </div>
-</div>
-
-<!-- مرحله ۴ -->
-<div class="step" id="step4">
-  <div class="card">
-    <h1 id="result"></h1>
-  </div>
+  <button onclick="submitForm()">ثبت نظر</button>
+  <div class="result" id="result">✅ نظر شما ثبت شد</div>
 </div>
 
 <script>
-let userName="", userFamily="", userLesson="";
+function submitForm() {
+  let lesson = document.getElementById("lesson").value;
+  let rate = document.getElementById("rate").value;
 
-function showStep(id){
-document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-}
+  if (lesson === "" || rate === "") {
+    alert("لطفاً همه گزینه‌ها را انتخاب کنید");
+    return;
+  }
 
-function goStep2(){
-userName=document.getElementById('name').value.trim();
-userFamily=document.getElementById('family').value.trim();
-if(!userName || !userFamily){
-alert('اسم و فامیل رو وارد کن');
-return;
-}
-showStep('step2');
-}
-
-function goStep3(){
-let selected=document.querySelector('input[name="lesson"]:checked');
-if(!selected){
-alert('یه درس انتخاب کن');
-return;
-}
-userLesson=selected.value;
-showStep('step3');
-}
-
-function showResult(){
-let reason=document.getElementById('reason').value.trim();
-if(!reason){
-alert('دلیل رو بنویس');
-return;
-}
-document.getElementById('result').innerText =
-userName + " " + userFamily +
-"\nدرس مورد علاقه‌ات: " + userLesson;
-showStep('step4');
+  document.getElementById("result").style.display = "block";
 }
 </script>
-
 </body>
 </html>
